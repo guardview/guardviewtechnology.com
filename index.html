@@ -1,114 +1,272 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Guard View Technology</title>
-  <style>
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      margin: 0;
-      padding: 0;
-      background: #f4f6f8;
-      color: #222;
-    }
-    header {
-      background: #0b2a4a;
-      color: #fff;
-      padding: 30px 20px;
-      text-align: center;
-    }
-    section {
-      padding: 30px 20px;
-      max-width: 1000px;
-      margin: auto;
-    }
-    h1, h2 {
-      color: #0b2a4a;
-    }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-      margin-top: 20px;
-    }
-    .card {
-      background: #fff;
-      padding: 20px;
-      border-radius: 6px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    }
-    footer {
-      background: #0b2a4a;
-      color: #fff;
-      text-align: center;
-      padding: 15px;
-      margin-top: 40px;
-      font-size: 14px;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Guard View Technology L.L.C | CCTV & Security Solutions</title>
+<meta name="description" content="Guard View Technology L.L.C – CCTV systems, security cameras, intercom, accessories & international brands in Naif, Dubai.">
+
+<style>
+:root{
+  --red:#e53935;
+  --green:#2ecc71;
+  --dark:#0a0f16;
+  --card:#121a27;
+  --text:#eef4ff;
+  --muted:#a9b6c7;
+  --line:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+  background:linear-gradient(180deg,#070b10,#0a0f16);
+  color:var(--text);
+}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}
+
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(10,15,22,.9);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 0;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{
+  width:52px;height:52px;object-fit:contain;
+  background:#fff;border-radius:12px;padding:6px;
+}
+.brand h1{margin:0;font-size:14px;letter-spacing:.5px}
+.brand p{margin:2px 0 0;font-size:12px;color:var(--muted);font-style:italic}
+.menu a{margin:0 10px;font-size:14px;color:var(--muted)}
+.menu a:hover{color:#fff}
+.btn{
+  padding:10px 14px;border-radius:14px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.06);
+  font-weight:700;font-size:14px;
+}
+.btnPrimary{
+  background:linear-gradient(135deg,var(--red),var(--green));
+  border:none;
+}
+
+/* HERO */
+.hero{padding:50px 0}
+.heroBox{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:28px;
+}
+.heroBox h2{
+  font-size:36px;margin:10px 0;text-transform:uppercase;
+}
+.heroBox p{color:var(--muted);font-size:15px}
+.actions a{margin-right:10px;margin-top:10px;display:inline-block}
+
+/* SECTIONS */
+section{padding:40px 0}
+h3{margin:0 0 14px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:16px;
+}
+.card ul{padding-left:18px;color:var(--muted)}
+.card li{margin:6px 0}
+
+/* CONTACT */
+.contactBox{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.contactBox b{color:#fff}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--line);
+  text-align:center;
+  padding:18px;
+  color:var(--muted);
+}
+
+/* FLOATING BUTTONS */
+.wa-float,.call-float{
+  position:fixed;right:16px;
+  width:56px;height:56px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  font-size:24px;color:#fff;
+  z-index:9999;
+  box-shadow:0 16px 40px rgba(0,0,0,.45);
+}
+.wa-float{bottom:16px;background:#25D366}
+.call-float{bottom:84px;background:linear-gradient(135deg,var(--red),#ff7043)}
+
+@media(max-width:768px){
+  .menu{display:none}
+  .contactBox{grid-template-columns:1fr}
+  .heroBox h2{font-size:30px}
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h1>Guard View Technology</h1>
-  <p>Security & Surveillance Products Trading</p>
+  <div class="wrap nav">
+    <div class="brand">
+      <img src="logo.png" alt="Guard View Logo">
+      <div>
+        <h1>GUARD VIEW TECHNOLOGY L.L.C</h1>
+        <p>Vision Beyond Limits</p>
+      </div>
+    </div>
+    <div class="menu">
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#brands">Brands</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn btnPrimary" href="https://wa.me/971503989814">WhatsApp</a>
+  </div>
 </header>
 
-<section>
-  <h2>About Us</h2>
-  <p>
-    Guard View Technology is a professional trading company specializing in
-    security cameras, surveillance systems, and related accessories.
-    We supply high-quality OEM products under our own brand and also trade
-    popular international security brands.
-  </p>
-</section>
-
-<section>
-  <h2>Our Product Categories</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Security Cameras</h3>
-      <p>IP cameras, analog cameras, WiFi cameras, PTZ cameras.</p>
-    </div>
-    <div class="card">
-      <h3>Recording Devices</h3>
-      <p>DVR, NVR, and storage solutions.</p>
-    </div>
-    <div class="card">
-      <h3>Accessories</h3>
-      <p>Cables, power supplies, brackets, hard disks, connectors.</p>
-    </div>
-    <div class="card">
-      <h3>OEM Products</h3>
-      <p>Customized security products under our own OEM brand.</p>
+<section class="hero">
+  <div class="wrap">
+    <div class="heroBox">
+      <h2>CCTV & Security Solutions</h2>
+      <p>
+        Professional CCTV systems, security cameras, intercom systems,
+        accessories and international brands for homes, shops,
+        offices and warehouses.
+      </p>
+      <div class="actions">
+        <a class="btn btnPrimary" href="#contact">Get Quote</a>
+        <a class="btn" href="#products">View Products</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section>
-  <h2>Why Choose Us</h2>
-  <ul>
-    <li>Reliable OEM and branded products</li>
-    <li>Wide range of security solutions</li>
-    <li>Quality assurance and support</li>
-    <li>Professional trading partner</li>
-  </ul>
+<section id="about">
+  <div class="wrap">
+    <h3>About Us</h3>
+    <div class="card">
+      Guard View Technology L.L.C specializes in CCTV and security products trading.
+      We supply OEM products under our own brand and deal with popular
+      international brands with professional support.
+    </div>
+  </div>
 </section>
 
-<section>
-  <h2>Contact Us</h2>
-  <p>
-    Email: <strong>info@guardviewtechnology.com</strong><br/>
-    Phone: <strong>(to be updated)</strong>
-  </p>
+<section id="products">
+  <div class="wrap">
+    <h3>Products & Services</h3>
+    <div class="grid">
+      <div class="card">
+        <b>CCTV Systems</b>
+        <ul>
+          <li>DVR & NVR Kits</li>
+          <li>Mobile View Setup</li>
+          <li>Project Support</li>
+        </ul>
+      </div>
+      <div class="card">
+        <b>Security Cameras</b>
+        <ul>
+          <li>IP / PoE Cameras</li>
+          <li>Analog Cameras</li>
+          <li>WiFi & PTZ</li>
+        </ul>
+      </div>
+      <div class="card">
+        <b>Intercom Systems</b>
+        <ul>
+          <li>7” Normal</li>
+          <li>7” WiFi</li>
+        </ul>
+      </div>
+      <div class="card">
+        <b>Accessories</b>
+        <ul>
+          <li>Cables & Connectors</li>
+          <li>Power Supplies</li>
+          <li>HDD Storage</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="brands">
+  <div class="wrap">
+    <h3>International Brands</h3>
+    <div class="card">
+      Hikvision · Dahua · Uniview · TP-Link · EZVIZ · Imou · WD Purple · Seagate · Toshiba
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h3>Contact Us</h3>
+    <div class="contactBox">
+      <div class="card">
+        <b>Address:</b><br>
+        Al Majed Al Marri, Shop No-3<br>
+        Opposite Naif Park<br>
+        Naif – Dubai, UAE<br><br>
+
+        <b>Land:</b> 04-5756009<br>
+        <b>WhatsApp:</b> +971 50 398 9814<br>
+        <b>Email:</b> info@guardviewtechnology.com<br><br>
+
+        <b>Contact Person:</b><br>
+        Abdul Rahman – Security Specialist
+      </div>
+
+      <div class="card">
+        <iframe
+          src="https://www.google.com/maps?q=25.2727910,55.3078840&output=embed"
+          width="100%" height="260"
+          style="border:0;border-radius:14px;"
+          loading="lazy">
+        </iframe>
+        <br><br>
+        <a class="btn btnPrimary"
+           href="https://maps.google.com/?dirflg=d&daddr=25.2727910,55.3078840"
+           target="_blank">Get Directions</a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <footer>
-  © 2025 Guard View Technology. All rights reserved.
+  © <span id="y"></span> Guard View Technology L.L.C. All rights reserved
 </footer>
+
+<!-- FLOATING BUTTONS -->
+<a class="wa-float" href="https://wa.me/971503989814">💬</a>
+<a class="call-float" href="tel:+97145756009">📞</a>
+
+<script>
+document.getElementById("y").textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
